@@ -1,0 +1,26 @@
+name: Build PingWheel
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        run: msbuild PingWheel.sln /p:Configuration=Release /p:Platform=x64
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PingWheel
+          path: |
+            x64/Release/*.exe
+            Release/*.exe
